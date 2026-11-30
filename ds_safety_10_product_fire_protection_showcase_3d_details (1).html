@@ -183,24 +183,25 @@
 
       const PRODUCTS = [
         {
-          id: "abc", category: "extinguisher", name: "ABC Stored Pressure Fire Extinguisher", shortTag: "2 / 4 / 6 / 9 KG",
+          id: "abc", category: "extinguisher", name: "ABC Stored Pressure Fire Extinguisher", shortTag: "9 / 6 / 4 / 2 / 1 KG",
           fireClass: "Class A, B, C & Live Electrical", badge: "IS 15683:2018 (ISI Marked)",
           desc: "Multipurpose stored-pressure extinguisher charged with siliconized Mono Ammonium Phosphate (MAP) powder and dry Nitrogen for rapid knockdown on Class A, B, C, and live electrical fires.",
           model3D: "abc",
           gallery: [
-            { src: "./abc1kg.jpg", caption: "ABC Fire Extinguisher — 1 KG" },
-            { src: "./abc2kg.jpg", caption: "ABC Fire Extinguisher — 2 KG" },
-            { src: "./abc4kg.jpg", caption: "ABC Fire Extinguisher — 4 KG" },
+            { src: "./abc9kg.jpg", caption: "ABC Fire Extinguisher — 9 KG" },
             { src: "./abc6kg.jpg", caption: "ABC Fire Extinguisher — 6 KG" },
-            { src: "./abc9kg.jpg", caption: "ABC Fire Extinguisher — 9 KG" }
+            { src: "./abc4kg.jpg", caption: "ABC Fire Extinguisher — 4 KG" },
+            { src: "./abc2kg.jpg", caption: "ABC Fire Extinguisher — 2 KG" },
+            { src: "./abc1kg.jpg", caption: "ABC Fire Extinguisher — 1 KG" }
           ],
           variants: [
-            { label: "2 KG", sku: "FE-ABC-2", m1L: "Fire Rating", m1: "1A : 34B", m2L: "Discharge", m2: "8–13 Sec", m3L: "Range", m3: "> 2 m", m4L: "Pressure", m4: "15 / 35 Bar", sR: 0.78, sH: 0.68 },
-            { label: "4 KG", sku: "FE-ABC-4", m1L: "Fire Rating", m1: "2A : 55B", m2L: "Discharge", m2: "> 13 Sec", m3L: "Range", m3: "2–4 m", m4L: "Pressure", m4: "15 / 35 Bar", sR: 0.90, sH: 0.85 },
-            { label: "6 KG", sku: "FE-ABC-6", m1L: "Fire Rating", m1: "3A : 34B / 4A : 144B", m2L: "Discharge", m2: "13–20 Sec", m3L: "Range", m3: "4–6 m", m4L: "Pressure", m4: "15 / 35 Bar", sR: 1.0, sH: 1.0 },
-            { label: "9 KG", sku: "FE-ABC-9", m1L: "Fire Rating", m1: "4A : 55B", m2L: "Discharge", m2: "15–25 Sec", m3L: "Range", m3: "4–6 m", m4L: "Pressure", m4: "15 / 35 Bar", sR: 1.14, sH: 1.16 }
+            { label: "9 KG", sku: "FE-ABC-9", galleryIdx: 0, m1L: "Fire Rating", m1: "4A : 55B", m2L: "Discharge", m2: "15–25 Sec", m3L: "Range", m3: "4–6 m", m4L: "Pressure", m4: "15 / 35 Bar", sR: 1.14, sH: 1.16 },
+            { label: "6 KG", sku: "FE-ABC-6", galleryIdx: 1, m1L: "Fire Rating", m1: "3A : 34B / 4A : 144B", m2L: "Discharge", m2: "13–20 Sec", m3L: "Range", m3: "4–6 m", m4L: "Pressure", m4: "15 / 35 Bar", sR: 1.0, sH: 1.0 },
+            { label: "4 KG", sku: "FE-ABC-4", galleryIdx: 2, m1L: "Fire Rating", m1: "2A : 55B", m2L: "Discharge", m2: "> 13 Sec", m3L: "Range", m3: "2–4 m", m4L: "Pressure", m4: "15 / 35 Bar", sR: 0.90, sH: 0.85 },
+            { label: "2 KG", sku: "FE-ABC-2", galleryIdx: 3, m1L: "Fire Rating", m1: "1A : 34B", m2L: "Discharge", m2: "8–13 Sec", m3L: "Range", m3: "> 2 m", m4L: "Pressure", m4: "15 / 35 Bar", sR: 0.78, sH: 0.68 },
+            { label: "1 KG", sku: "FE-ABC-1", galleryIdx: 4, m1L: "Fire Rating", m1: "Refer to certified model rating", m2L: "Discharge", m2: "Refer to model specification", m3L: "Range", m3: "Refer to model specification", m4L: "Pressure", m4: "As per certified model" }
           ],
-          defaultVarIdx: 2,
+          defaultVarIdx: 0,
           specs: [["Medium", "Mono Ammonium Phosphate (MAP) — IS 14609"], ["Propellant", "Dry Nitrogen (N₂)"], ["Temperature", "-20°C to +55°C"], ["Cylinder", "Mild Steel (MS), Internal Epoxy & Polyester Coat"]],
           certs: ["BIS / ISI Marked (IS 15683:2018)", "CE Certified", "ISO 9001:2015", "35 Bar Hydro-Tested"]
         },
@@ -687,6 +688,15 @@
             document.getElementById("m2").textContent = nv.m2;
             document.getElementById("m3").textContent = nv.m3;
             document.getElementById("m4").textContent = nv.m4;
+            if (p.id === "abc" && Number.isInteger(nv.galleryIdx)) {
+              activeGalleryIdx = nv.galleryIdx;
+              mainImg.src = p.gallery[activeGalleryIdx].src;
+              imgCaption.textContent = p.gallery[activeGalleryIdx].caption;
+              document.querySelectorAll(".g-thumb").forEach((thumb, i) => {
+                thumb.classList.toggle("border-zinc-900", i === activeGalleryIdx);
+                thumb.classList.toggle("border-zinc-200", i !== activeGalleryIdx);
+              });
+            }
             document.querySelectorAll(".v-btn").forEach((x, i) => {
               x.classList.toggle("border-zinc-900", i === activeVarIdx);
               x.classList.toggle("font-bold", i === activeVarIdx);
