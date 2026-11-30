@@ -1061,6 +1061,49 @@
 
   
 
+
+<style id="product-detail-gallery-centering-fix">
+/* Keep the product image precisely centred inside a consistently rounded frame. */
+.product-detail-gallery .product-detail-main-image{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  border-radius:32px!important;
+  isolation:isolate;
+}
+.product-detail-gallery .product-detail-main-image:after{
+  border-radius:32px!important;
+}
+.product-detail-gallery .product-detail-main-image > img#productDetailImage{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  margin:auto!important;
+  padding:18px!important;
+  box-sizing:border-box!important;
+  object-fit:contain!important;
+  object-position:50% 50%!important;
+  border-radius:32px!important;
+}
+.product-detail-gallery .product-detail-main-image > img.product-detail-slide-layer{
+  border-radius:32px!important;
+  object-position:50% 50%!important;
+}
+@media(max-width:900px){
+  .product-detail-gallery .product-detail-main-image > img#productDetailImage{
+    min-height:0!important;
+    padding:12px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div id="smooth-wrapper">
