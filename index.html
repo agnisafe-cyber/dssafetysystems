@@ -1135,6 +1135,47 @@
   -webkit-border-radius:34px!important;
   object-position:center center!important;
 }
+
+/* Final fix: round the photo pixels themselves, not only the gallery frame. */
+.product-detail-overlay .product-detail-gallery .product-detail-main-image > img#productDetailImage,
+.product-detail-overlay .product-detail-gallery .product-detail-main-image > img#productDetailNextImage{
+  display:block!important;
+  position:absolute!important;
+  top:0!important;
+  left:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  padding:24px!important;
+  box-sizing:border-box!important;
+  object-fit:contain!important;
+  object-position:50% 50%!important;
+  border-radius:30px!important;
+  clip-path:inset(0 round 30px)!important;
+  -webkit-clip-path:inset(0 round 30px)!important;
+  transform-origin:50% 50%!important;
+}
+.product-detail-overlay .product-detail-gallery .product-detail-main-image{
+  height:620px!important;
+  min-height:620px!important;
+  border-radius:30px!important;
+  overflow:hidden!important;
+}
+.product-detail-overlay .product-detail-gallery .product-detail-main-image:after{
+  border-radius:30px!important;
+}
+@media(max-width:800px){
+  .product-detail-overlay .product-detail-gallery .product-detail-main-image{
+    height:320px!important;
+    min-height:320px!important;
+  }
+  .product-detail-overlay .product-detail-gallery .product-detail-main-image > img#productDetailImage,
+  .product-detail-overlay .product-detail-gallery .product-detail-main-image > img#productDetailNextImage{
+    padding:14px!important;
+  }
+}
 </style>
 
 </head>
