@@ -506,9 +506,9 @@
                 </div>
               </div>
 
-              <div class="relative aspect-[4/3] w-full flex items-center justify-center p-6 sm:p-10 bg-white">
-                <div id="photoStage" class="w-full h-full flex items-center justify-center">
-                  <img id="mainImg" src="${p.gallery[0].src}" alt="${p.name}" class="max-h-full max-w-full object-contain cursor-zoom-in" />
+              <div class="relative aspect-[4/3] w-full flex items-center justify-center p-5 sm:p-8 bg-white">
+                <div id="photoStage" class="absolute inset-0 flex items-center justify-center p-5 sm:p-8 rounded-[28px] overflow-hidden">
+                  <img id="mainImg" src="${p.gallery[0].src}" alt="${p.name}" class="block w-full h-full object-contain object-center rounded-[24px] cursor-zoom-in" />
                   <div class="absolute bottom-3 left-3 right-3 sm:right-auto px-3 py-1.5 rounded-lg border border-zinc-200 bg-white/95 text-xs text-zinc-700 font-medium">
                     <span id="imgCaption">${p.gallery[0].caption}</span>
                   </div>
