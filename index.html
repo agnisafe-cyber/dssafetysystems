@@ -1770,6 +1770,19 @@ const closeDetail=()=>{overlay.classList.remove("open");overlay.setAttribute("ar
         setGalleryImage(0,true);
         card.classList.add("active");overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";closeBtn.focus({preventScroll:true});
       };
+      // Use the supplied CO2 and 9L foam product photos on cards 2 and 3.
+      const secondCardImage=productCards[1]?.querySelector(".wsk-cp-img img");
+      if(secondCardImage){
+        secondCardImage.src="./co24.5.jpg";
+        secondCardImage.removeAttribute("srcset");
+        secondCardImage.alt="CO2 fire extinguisher";
+      }
+      const thirdCardImage=productCards[2]?.querySelector(".wsk-cp-img img");
+      if(thirdCardImage){
+        thirdCardImage.src="./foam9ltr.jpg";
+        thirdCardImage.removeAttribute("srcset");
+        thirdCardImage.alt="9 litre AFFF foam fire extinguisher";
+      }
       productCards.forEach((card,index)=>{
         card.setAttribute("tabindex","0");card.setAttribute("role","link");
         card.setAttribute("aria-label",index===0?"Open ABC Fire Extinguisher detail page":"View product details");
