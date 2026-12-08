@@ -1178,6 +1178,254 @@
 }
 </style>
 
+
+<script>tailwind = {config:{corePlugins:{preflight:false},important:"#services",theme:{extend:{colors:{brandRed:"#DC2626",brandRedDark:"#991B1B",brandSlate:"#0F172A",brandGray:"#F8FAFC"},fontFamily:{sans:["Inter","sans-serif"]}}}}};</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style id="ds-services-integrated-css">
+
+        /* Service page: subtle cinematic motion for filters, cards, icons and links */
+        @keyframes dsServiceCardEnter {
+            from { opacity: 0; transform: translateY(26px) scale(.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes dsServiceIconGlow {
+            0%, 100% { box-shadow: 0 0 0 rgba(220,38,38,0); }
+            50% { box-shadow: 0 0 22px rgba(220,38,38,.14); }
+        }
+        #services #filter-container .filter-btn {
+            transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease;
+        }
+        #services #filter-container .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(220,38,38,.12);
+        }
+        #services #services-grid .service-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
+        }
+        #services #services-grid .service-card.reveal-pending {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+        #services #services-grid .service-card.reveal-visible {
+            animation: dsServiceCardEnter .7s cubic-bezier(.2,.7,.2,1) both;
+        }
+        #services #services-grid .service-card:nth-child(1) { animation-delay: .06s; }
+        #services #services-grid .service-card:nth-child(2) { animation-delay: .14s; }
+        #services #services-grid .service-card:nth-child(3) { animation-delay: .22s; }
+        #services #services-grid .service-card:nth-child(4) { animation-delay: .30s; }
+        #services #services-grid .service-card:nth-child(5) { animation-delay: .38s; }
+        #services #services-grid .service-card:nth-child(6) { animation-delay: .46s; }
+        #services #services-grid .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 48px rgba(15,23,42,.11), 0 0 0 1px rgba(220,38,38,.06);
+        }
+        #services #services-grid .service-card > div:first-child > div:first-child {
+            transition: transform .35s ease, box-shadow .35s ease, background-color .3s ease, color .3s ease;
+        }
+        #services #services-grid .service-card:hover > div:first-child > div:first-child {
+            transform: translateY(-3px) rotate(-3deg);
+            animation: dsServiceIconGlow 1.8s ease-in-out infinite;
+        }
+        #services #services-grid .service-card a i {
+            transition: transform .25s ease;
+        }
+        #services #services-grid .service-card a:hover i {
+            transform: translateX(5px);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #services #filter-container .filter-btn,
+            #services #services-grid .service-card,
+            #services #services-grid .service-card::before,
+            #services #services-grid .service-card::after,
+            #services #services-grid .service-card > div:first-child > div:first-child,
+            #services #services-grid .service-card a i {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+
+        /* Refined entrance animation for the service-suite heading */
+        @keyframes dsSuiteHeadingReveal {
+            from { opacity: 0; transform: translateY(16px); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        @keyframes dsSuiteAccentSweep {
+            0% { transform: scaleX(0); opacity: .25; }
+            100% { transform: scaleX(1); opacity: 1; }
+        }
+        #services .service-suite-header:not(.reveal-visible) .service-suite-tag,
+        #services .service-suite-header:not(.reveal-visible) .service-suite-title,
+        #services .service-suite-header:not(.reveal-visible) .service-suite-description {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        #services .service-suite-header.reveal-visible .service-suite-tag {
+            animation: dsSuiteHeadingReveal .75s cubic-bezier(.2,.7,.2,1) both;
+        }
+        #services .service-suite-header.reveal-visible .service-suite-title {
+            position: relative;
+            animation: dsSuiteHeadingReveal .9s .12s cubic-bezier(.2,.7,.2,1) both;
+        }
+        #services .service-suite-header .service-suite-title::after {
+            content: "";
+            display: block;
+            width: min(520px, 100%);
+            height: 3px;
+            margin: 18px auto 0;
+            border-radius: 99px;
+            background: linear-gradient(90deg, transparent, #dc2626, #fb923c, transparent);
+            transform-origin: center;
+            transform: scaleX(0);
+            opacity: .25;
+        }
+        #services .service-suite-header.reveal-visible .service-suite-title::after {
+            animation: dsSuiteAccentSweep .85s .65s ease-out both;
+        }
+        #services .service-suite-header.reveal-visible .service-suite-description {
+            animation: dsSuiteHeadingReveal .85s .25s cubic-bezier(.2,.7,.2,1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #services .service-suite-header .service-suite-tag,
+            #services .service-suite-header .service-suite-title,
+            #services .service-suite-header .service-suite-description,
+            #services .service-suite-header .service-suite-title::after,
+            #services #services-grid .service-card {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+            }
+        }
+        /* Premium service cards and clearer calls to action */
+        #services #services-grid .service-card {
+            border: 1px solid rgba(203, 213, 225, .9) !important;
+            border-color: rgba(203, 213, 225, .9);
+            background: radial-gradient(ellipse at 100% 0%, rgba(248, 113, 113, .055), transparent 48%), #fff;
+        }
+        #services #services-grid .service-card:hover {
+            border-color: rgba(220, 38, 38, .34);
+            background: radial-gradient(ellipse at 100% 0%, rgba(248, 113, 113, .10), transparent 52%), #fff;
+        }
+        #services #services-grid .service-card h3 {
+            letter-spacing: -.025em;
+            line-height: 1.35;
+            transition: color .25s ease;
+        }
+        #services #services-grid .service-card:hover h3 { color: #b91c1c; }
+        #services #services-grid .service-card a {
+            align-self: flex-start;
+            margin-top: 4px;
+            padding: 11px 14px;
+            border: 1px solid rgba(220, 38, 38, .17);
+            border-radius: 12px;
+            background: linear-gradient(110deg, #fef2f2, #fff7ed);
+            transition: color .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+        }
+        #services #services-grid .service-card a:hover {
+            color: #991b1b;
+            border-color: rgba(220, 38, 38, .32);
+            background: linear-gradient(110deg, #fee2e2, #ffedd5);
+            box-shadow: 0 7px 18px rgba(220, 38, 38, .09);
+            transform: translateY(-1px);
+        }
+        #services #services-grid .service-card a i { color: #ea580c; }
+        #services #filter-container .filter-btn:focus-visible,
+        #services #services-grid .service-card a:focus-visible {
+            outline: 3px solid rgba(220, 38, 38, .38);
+            outline-offset: 3px;
+        }
+        @media (max-width: 640px) {
+            #services #services-grid .service-card { padding: 1.5rem; }
+            #services .service-suite-header .service-suite-title { white-space: normal; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #services #services-grid .service-card h3,
+            #services #services-grid .service-card a {
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+        .light-cinematic-glow {
+            background: radial-gradient(circle at 50% -20%, rgba(220, 38, 38, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+
+
+  /* Match the original Get a Quote box shimmer: a soft red horizontal light sweep. */
+  @keyframes dsServiceSuiteShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  #services .service-suite-header {
+    isolation: isolate;
+    border-color: rgba(226,232,240,.9) !important;
+    box-shadow: 0 18px 55px rgba(0,0,0,.22), 0 0 0 1px rgba(239,68,68,.08), 0 0 28px rgba(220,38,38,.08) !important;
+  }
+  #services .service-suite-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(220,38,38,.10), transparent);
+    transform: translateX(-100%);
+    animation: dsServiceSuiteShimmer 2.5s infinite;
+  }
+  #services .service-suite-header .service-suite-tag,
+  #services .service-suite-header .service-suite-title,
+  #services .service-suite-header .service-suite-description {
+    position: relative;
+    z-index: 3;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #services .service-suite-header::after { animation: none; display: none; }
+  }
+
+
+@media (max-width: 640px) {
+  #services #services-grid { gap: 14px !important; }
+  #services #services-grid .service-card { padding: 1.1rem !important; border-radius: 16px !important; }
+  #services #services-grid .service-card > div:first-child > div:first-child { width: 2.75rem !important; height: 2.75rem !important; font-size: 1.25rem !important; border-radius: 13px !important; margin-bottom: 1rem !important; }
+  #services #services-grid .service-card h3 { font-size: 1.05rem !important; line-height: 1.3 !important; margin-bottom: .55rem !important; }
+  #services #services-grid .service-card p { font-size: .82rem !important; line-height: 1.55 !important; margin-bottom: 1rem !important; }
+  #services #services-grid .service-card a { padding: .6rem .8rem !important; font-size: .82rem !important; margin-top: 0 !important; }
+}
+
+
+  #services #services-grid .service-card { isolation:isolate; }
+  #services #services-grid .service-card .ds-liquid-metal-border {
+    position:absolute; inset:0; z-index:1; padding:2px;
+    border-radius:inherit; overflow:hidden; pointer-events:none;
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+    opacity:0; transition:opacity .22s ease;
+  }
+  #services #services-grid .service-card .ds-liquid-metal-border canvas {
+    display:block!important; position:absolute!important; inset:0!important;
+    width:100%!important; height:100%!important; border-radius:inherit!important;
+  }
+  #services #services-grid .service-card > *:not(.ds-liquid-metal-border) {
+    position:relative; z-index:2;
+  }
+  #services #services-grid .service-card.ds-liquid-metal-active .ds-liquid-metal-border {
+    opacity:1;
+    filter: drop-shadow(0 0 3px rgba(255,255,255,.72)) drop-shadow(0 0 7px rgba(190,205,225,.48));
+  }
+  #services #services-grid .service-card.ds-liquid-metal-active {
+    border-color:rgba(210,220,235,.95)!important;
+    box-shadow:0 0 0 1px rgba(255,255,255,.18),0 12px 34px rgba(0,0,0,.16),0 0 22px rgba(200,215,235,.16);
+  }
+  @media (prefers-reduced-motion:reduce) {
+    #services #services-grid .service-card .ds-liquid-metal-border { transition:none; }
+  }
+</style>
 </head>
 <body>
 <div id="smooth-wrapper">
@@ -1964,38 +2212,9 @@ const closeDetail=()=>{overlay.classList.remove("open");overlay.setAttribute("ar
               )
             )
           ),
-          /* 05 — FULL SERVICES PAGE (after About) */
-          React.createElement("section",{id:"services",className:"service-page-embed",style:{width:"100%",margin:"0",padding:"0",overflow:"hidden",background:"transparent"}},
-            React.createElement("iframe",{
-              src:"service.html",
-              title:"DS Safety Systems — Complete Services",
-              loading:"lazy",
-              style:{display:"block",width:"100%",height:"1px",border:"0",overflow:"hidden",background:"#090b0f"},
-              onLoad:(e)=>{
-                const frame=e.currentTarget;
-                try{
-                  const doc=frame.contentDocument;
-                  const win=frame.contentWindow;
-                  const section=doc.querySelector("body > section");
-                  const fitHeight=()=>{
-                    if(!section)return;
-                    const bottom=section.getBoundingClientRect().bottom+win.scrollY;
-                    frame.style.height=Math.ceil(bottom+8)+"px";
-                  };
-                  fitHeight();
-                  win.requestAnimationFrame(()=>win.requestAnimationFrame(fitHeight));
-                  if(win.ResizeObserver){
-                    const observer=new win.ResizeObserver(fitHeight);
-                    observer.observe(section||doc.body);
-                  }
-                  win.addEventListener("load",fitHeight,{once:true});
-                  win.addEventListener("resize",fitHeight);
-                  doc.querySelectorAll("img").forEach(img=>{
-                    if(!img.complete)img.addEventListener("load",fitHeight,{once:true});
-                  });
-                }catch(err){}
-              }
-            })
+          /* 05 — SERVICES (integrated directly; no iframe) */
+          React.createElement("section",{id:"services",className:"ds-services-integrated"},
+            React.createElement("div",{dangerouslySetInnerHTML:{__html:"<section class=\"pt-24 pb-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-transparent\">\n        \n        <!-- Elegant Cinematic Light Header Container -->\n        <div class=\"service-suite-header relative bg-white rounded-3xl p-8 sm:p-14 lg:p-18 overflow-hidden shadow-xl mb-16 border border-slate-200/80 light-cinematic-glow\">\n            \n            <!-- Subtle Decorative Ambient Light -->\n            <div class=\"absolute top-0 right-0 w-80 h-80 bg-red-100/60 rounded-full blur-3xl pointer-events-none\"></div>\n            <div class=\"absolute bottom-0 left-0 w-80 h-80 bg-slate-100 rounded-full blur-3xl pointer-events-none\"></div>\n\n            <div class=\"relative z-10 max-w-4xl mx-auto text-center space-y-6\">\n                \n                <!-- Styled Tag Pill -->\n                <div>\n                    <span class=\"service-suite-tag inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 border border-red-200 text-brandRed text-xs font-bold uppercase tracking-widest shadow-sm\">\n                        <span class=\"w-2 h-2 rounded-full bg-brandRed animate-pulse\"></span>\n                        Our Full Service Suite\n                    </span>\n                </div>\n\n                <!-- Main Heading (One Line) -->\n                <h1 class=\"service-suite-title text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight whitespace-nowrap\">\n                    Comprehensive Fire Safety Services\n                </h1>\n\n                <!-- Professional Subheading -->\n                <p class=\"service-suite-description text-slate-600 text-base sm:text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto font-light\">\n                    Protecting your enterprise with high-grade equipment, expert installations, and round-the-clock maintenance. We design, install, inspect, and maintain the systems that keep your premises ready.\n                </p>\n\n            </div>\n        </div>\n\n        <!-- Category Filter Controls -->\n        <div class=\"flex flex-wrap justify-center gap-2 mb-12\" id=\"filter-container\">\n            <button onclick=\"filterServices('all', event)\" class=\"filter-btn active px-6 py-3 rounded-full text-sm font-semibold transition-all bg-brandRed text-white shadow-md shadow-brandRed/20 hover:scale-105\">All Services</button>\n            <button onclick=\"filterServices('refilling', event)\" class=\"filter-btn px-6 py-3 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 hover:scale-105\">Extinguishers & Refill</button>\n            <button onclick=\"filterServices('installation', event)\" class=\"filter-btn px-6 py-3 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 hover:scale-105\">Installations</button>\n            <button onclick=\"filterServices('compliance', event)\" class=\"filter-btn px-6 py-3 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 hover:scale-105\">AMC & Audits</button>\n            <button onclick=\"filterServices('training', event)\" class=\"filter-btn px-6 py-3 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 hover:scale-105\">Training & Drills</button>\n        </div>\n\n        <!-- Services Grid -->\n        <div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8\" id=\"services-grid\">\n            \n            <!-- Service 1 -->\n            <div class=\"service-card group bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brandRed/30 transition-all duration-300 flex flex-col justify-between\" data-category=\"refilling\">\n                <div>\n                    <div class=\"w-14 h-14 bg-red-50 text-brandRed rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-brandRed group-hover:text-white transition-all\">\n                        <i class=\"fa-solid fa-fire-extinguisher\"></i>\n                    </div>\n                    <h3 class=\"text-xl font-bold text-slate-900 mb-3\">Extinguisher Supply & Refilling</h3>\n                    <p class=\"text-slate-600 text-sm leading-relaxed mb-6\">\n                        Complete supply of ABC Powder, CO2, Foam, and Clean Agent extinguishers. Includes hydro-testing, pressure checks, refilling with high-grade agent, and guarantee seals.\n                    </p>\n                    <ul class=\"space-y-2 text-sm text-slate-700 mb-6\">\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Hydrostatic pressure testing</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Free pickup in Delhi NCR</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Standby cylinders during refill</li>\n                    </ul>\n                </div>\n                <a href=\"/#get-quote-embed\" target=\"_self\" onclick=\"const quote=document.getElementById('get-quote-embed');if(quote){event.preventDefault();quote.scrollIntoView({behavior:'smooth',block:'start'});}\" class=\"inline-flex items-center gap-2 text-brandRed font-semibold text-sm hover:gap-3 transition-all\">\n                    <span>Calculate Refill Cost</span>\n                    <i class=\"fa-solid fa-arrow-right text-xs\"></i>\n                </a>\n            </div>\n\n            <!-- Service 2 -->\n            <div class=\"service-card group bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brandRed/30 transition-all duration-300 flex flex-col justify-between\" data-category=\"installation\">\n                <div>\n                    <div class=\"w-14 h-14 bg-red-50 text-brandRed rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-brandRed group-hover:text-white transition-all\">\n                        <i class=\"fa-solid fa-faucet-drip\"></i>\n                    </div>\n                    <h3 class=\"text-xl font-bold text-slate-900 mb-3\">Fire Hydrant & Sprinkler Systems</h3>\n                    <p class=\"text-slate-600 text-sm leading-relaxed mb-6\">\n                        Turnkey installation of wet and dry fire hydrant systems, automated sprinkler networks, fire pumps, hose reels, and heavy-duty water storage integration.\n                    </p>\n                    <ul class=\"space-y-2 text-sm text-slate-700 mb-6\">\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Custom piping layout design</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Automated jockey & main pump setup</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Heavy-duty landing valves & nozzles</li>\n                    </ul>\n                </div>\n                <a href=\"contact.html\" class=\"inline-flex items-center gap-2 text-brandRed font-semibold text-sm hover:gap-3 transition-all\">\n                    <span>Request Installation Survey</span>\n                    <i class=\"fa-solid fa-arrow-right text-xs\"></i>\n                </a>\n            </div>\n\n            <!-- Service 3 -->\n            <div class=\"service-card group bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brandRed/30 transition-all duration-300 flex flex-col justify-between\" data-category=\"installation\">\n                <div>\n                    <div class=\"w-14 h-14 bg-red-50 text-brandRed rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-brandRed group-hover:text-white transition-all\">\n                        <i class=\"fa-solid fa-bell\"></i>\n                    </div>\n                    <h3 class=\"text-xl font-bold text-slate-900 mb-3\">Smoke Detectors & Alarm Setup</h3>\n                    <p class=\"text-slate-600 text-sm leading-relaxed mb-6\">\n                        Advanced addressable and conventional smoke detector networks, heat sensors, manual call points, and central monitoring control panels.\n                    </p>\n                    <ul class=\"space-y-2 text-sm text-slate-700 mb-6\">\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Early optical & photoelectric sensing</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Integrated hooters & strobes</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Battery backup & alert panel wiring</li>\n                    </ul>\n                </div>\n                <a href=\"contact.html\" class=\"inline-flex items-center gap-2 text-brandRed font-semibold text-sm hover:gap-3 transition-all\">\n                    <span>Inquire Smoke Alarm Setup</span>\n                    <i class=\"fa-solid fa-arrow-right text-xs\"></i>\n                </a>\n            </div>\n\n            <!-- Service 4 -->\n            <div class=\"service-card group bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brandRed/30 transition-all duration-300 flex flex-col justify-between\" data-category=\"compliance\">\n                <div>\n                    <div class=\"w-14 h-14 bg-red-50 text-brandRed rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-brandRed group-hover:text-white transition-all\">\n                        <i class=\"fa-solid fa-file-contract\"></i>\n                    </div>\n                    <h3 class=\"text-xl font-bold text-slate-900 mb-3\">Annual Maintenance Contracts (AMC)</h3>\n                    <p class=\"text-slate-600 text-sm leading-relaxed mb-6\">\n                        Hassle-free quarterly & monthly routine inspections, preventive repairs, emergency breakdown assistance, and formal fire compliance readiness logs.\n                    </p>\n                    <ul class=\"space-y-2 text-sm text-slate-700 mb-6\">\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Scheduled quarterly maintenance visits</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Priority 24/7 emergency response</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Maintenance logs & certificate</li>\n                    </ul>\n                </div>\n                <a href=\"/#get-quote-embed\" target=\"_self\" onclick=\"const quote=document.getElementById('get-quote-embed');if(quote){event.preventDefault();quote.scrollIntoView({behavior:'smooth',block:'start'});}\" class=\"inline-flex items-center gap-2 text-brandRed font-semibold text-sm hover:gap-3 transition-all\">\n                    <span>Get AMC Quote</span>\n                    <i class=\"fa-solid fa-arrow-right text-xs\"></i>\n                </a>\n            </div>\n\n            <!-- Service 5 -->\n            <div class=\"service-card group bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brandRed/30 transition-all duration-300 flex flex-col justify-between\" data-category=\"compliance\">\n                <div>\n                    <div class=\"w-14 h-14 bg-red-50 text-brandRed rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-brandRed group-hover:text-white transition-all\">\n                        <i class=\"fa-solid fa-clipboard-check\"></i>\n                    </div>\n                    <h3 class=\"text-xl font-bold text-slate-900 mb-3\">Safety Audits & Risk Assessment</h3>\n                    <p class=\"text-slate-600 text-sm leading-relaxed mb-6\">\n                        In-depth auditing according to National Building Code (NBC) & NFPA standards. Detailed vulnerability reporting and actionable hazard reduction blueprints.\n                    </p>\n                    <ul class=\"space-y-2 text-sm text-slate-700 mb-6\">\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Fire hazard & risk analysis</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Official NOC assistance</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Emergency exit route mapping</li>\n                    </ul>\n                </div>\n                <a href=\"contact.html\" class=\"inline-flex items-center gap-2 text-brandRed font-semibold text-sm hover:gap-3 transition-all\">\n                    <span>Book Audit Team</span>\n                    <i class=\"fa-solid fa-arrow-right text-xs\"></i>\n                </a>\n            </div>\n\n            <!-- Service 6 -->\n            <div class=\"service-card group bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-brandRed/30 transition-all duration-300 flex flex-col justify-between\" data-category=\"training\">\n                <div>\n                    <div class=\"w-14 h-14 bg-red-50 text-brandRed rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-brandRed group-hover:text-white transition-all\">\n                        <i class=\"fa-solid fa-users-gear\"></i>\n                    </div>\n                    <h3 class=\"text-xl font-bold text-slate-900 mb-3\">Staff Training & Evacuation Drills</h3>\n                    <p class=\"text-slate-600 text-sm leading-relaxed mb-6\">\n                        Interactive practical training sessions for staff and security personnel. Live fire extinguisher operation workshops and structured mock evacuation drills.\n                    </p>\n                    <ul class=\"space-y-2 text-sm text-slate-700 mb-6\">\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Hands-on live fire handling</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Evacuation drill management</li>\n                        <li class=\"flex items-center gap-2\"><i class=\"fa-solid fa-check text-brandRed\"></i> Employee safety certificates</li>\n                    </ul>\n                </div>\n                <a href=\"contact.html\" class=\"inline-flex items-center gap-2 text-brandRed font-semibold text-sm hover:gap-3 transition-all\">\n                    <span>Schedule Drill</span>\n                    <i class=\"fa-solid fa-arrow-right text-xs\"></i>\n                </a>\n            </div>\n\n        </div>\n    </section>"}})
           ),
 
           /* 06 — HOW PROTECTION WORKS */
@@ -2866,6 +3085,25 @@ html.ds-anim .ds-sec.ds-in{opacity:1;transform:none;will-change:auto}
   else mountFooter();
   window.addEventListener('load', mountFooter, {once:true});
 })();
+</script>
+
+<script id="ds-integrated-services-filter">
+function filterServices(category,event){
+ const root=document.getElementById("services");
+ if(!root)return;
+ const cards=root.querySelectorAll("#services-grid .service-card");
+ const buttons=root.querySelectorAll("#filter-container .filter-btn");
+ buttons.forEach(btn=>{btn.classList.remove("bg-brandRed","text-white","shadow-md","shadow-brandRed/20");btn.classList.add("bg-white","text-slate-700","border","border-slate-200");});
+ if(event&&event.currentTarget){event.currentTarget.classList.remove("bg-white","text-slate-700","border","border-slate-200");event.currentTarget.classList.add("bg-brandRed","text-white","shadow-md","shadow-brandRed/20");}
+ cards.forEach(card=>{card.style.display=(category==="all"||card.getAttribute("data-category")===category)?"flex":"none";});
+}
+(()=>{const init=()=>{const root=document.getElementById("services");if(!root)return;requestAnimationFrame(()=>root.querySelectorAll(".service-suite-header,#services-grid .service-card").forEach(el=>el.classList.add("reveal-visible")));};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();})();
+</script>
+
+<script type="module" id="ds-integrated-service-liquid-metal">
+import { liquidMetalFragmentShader, ShaderMount } from "https://cdn.jsdelivr.net/npm/@paper-design/shaders/+esm";
+const init=()=>{const root=document.getElementById("services");if(!root)return;const cards=root.querySelectorAll("#services-grid .service-card");cards.forEach(card=>{if(card.querySelector(".ds-liquid-metal-border"))return;const host=document.createElement("div");host.className="ds-liquid-metal-border";host.setAttribute("aria-hidden","true");card.prepend(host);try{const mount=new ShaderMount(host,liquidMetalFragmentShader,{u_repetition:3,u_softness:.54,u_shiftRed:.22,u_shiftBlue:.22,u_distortion:0,u_contour:0,u_angle:45,u_scale:9,u_shape:1,u_offsetX:.1,u_offsetY:-.1},undefined,.6);mount.setSpeed?.(0);const activate=()=>{cards.forEach(other=>{if(other!==card){other.classList.remove("ds-liquid-metal-active");other.dispatchEvent(new CustomEvent("ds-liquid-metal-pause"));}});card.classList.add("ds-liquid-metal-active");mount.setSpeed?.(.42);};const pause=()=>{card.classList.remove("ds-liquid-metal-active");mount.setSpeed?.(0);};card.addEventListener("pointerenter",activate);card.addEventListener("pointerleave",pause);card.addEventListener("pointerdown",activate);card.addEventListener("pointerup",e=>{if(e.pointerType==="touch")pause();});card.addEventListener("pointercancel",pause);card.addEventListener("ds-liquid-metal-pause",pause);}catch(e){host.remove();}});};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 </script>
 </body>
 </html>
