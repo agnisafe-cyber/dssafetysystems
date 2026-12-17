@@ -437,10 +437,10 @@
           card.className = "shimmer-card group w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] max-w-sm rounded-3xl border border-zinc-200/80 hover:border-red-500/50 bg-white shadow-[0_4px_20px_-6px_rgba(0,0,0,0.06)] hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.14)] hover:-translate-y-1.5 overflow-hidden transition-all duration-300 cursor-pointer flex flex-col";
           card.innerHTML = `
             <div class="shimmer-sweep"></div>
-            <div class="aspect-[5/4] p-7 flex items-center justify-center bg-gradient-to-b from-zinc-50/70 via-white to-white border-b border-zinc-100 relative overflow-hidden">
+            <div class="aspect-[5/4] ${p.id === "abc" ? "p-4" : "p-7"} flex items-center justify-center bg-gradient-to-b from-zinc-50/70 via-white to-white border-b border-zinc-100 relative overflow-hidden">
               <div class="absolute inset-x-10 bottom-3 h-4 rounded-full bg-zinc-900/[0.04] blur-md pointer-events-none"></div>
               <span class="absolute top-4 left-4 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-zinc-800 border border-zinc-200/90 shadow-sm">${p.shortTag}</span>
-              <img src="${p.gallery[0].src}" alt="${p.name}" class="relative z-10 max-h-full max-w-full object-contain group-hover:scale-[1.06] transition-transform duration-300" />
+              <img src="${p.gallery[0].src}" alt="${p.name}" class="relative z-10 ${p.id === "abc" ? "w-full h-full max-h-full max-w-full rounded-2xl" : "max-h-full max-w-full"} object-contain group-hover:scale-[1.06] transition-transform duration-300" />
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between text-center space-y-4">
               <div class="space-y-2">
